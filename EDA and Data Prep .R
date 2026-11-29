@@ -5,7 +5,6 @@
 churn <- read.csv("Customer Churn.csv", header = T)
 
 #View dimension and variables
-fix(churn)
 dim(churn)
 names(churn)
 
@@ -98,3 +97,30 @@ cor(numerical)
 
 #Review during GLM: Seconds of use and Frequency of use
 #Review during GLM: Frequency of SMS and Customer value
+
+
+
+#DATA PREP
+
+#We found above that the age variable is redundant so we remove that
+churn.train <- churn.train[,-12]
+churn.test <- churn.test[,-12]
+
+#We need to make sure the categorical variables are interpreted as the same factors for both the train + test data
+
+churn.train$Complains <- factor(churn.train$Complains)
+churn.train$Tariff.Plan <- factor(churn.train$Tariff.Plan)
+churn.train$Status <- factor(churn.train$Status)
+churn.train$Age.Group <- factor(churn.train$Age.Group)
+churn.train$Charge..Amount <- factor(churn.train$Charge..Amount)
+churn.train$Churn <- factor(churn.train$Churn)
+
+#The levels() makes sure the same factors are used.
+churn.test$Complains <- factor(churn.test$Complains,levels = levels(churn.train$Complains))
+churn.test$Tariff.Plan <- factor(churn.test$Tariff.Plan,levels = levels(churn.train$Tariff.Plan))
+churn.test$Status <- factor(churn.test$Status,levels = levels(churn.train$Status))
+churn.test$Age.Group <- factor(churn.test$Age.Group,levels = levels(churn.train$Age.Group))
+churn.test$Charge..Amount <- factor(churn.test$Charge..Amount,levels = levels(churn.train$Charge..Amount))
+churn.test$Churn <- factor(churn.test$Churn,levels = levels(churn.train$Churn))
+
+
