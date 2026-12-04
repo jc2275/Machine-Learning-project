@@ -61,3 +61,6 @@ rocplot=function(pred, truth, ...){predob = prediction(pred, truth)
 perf = performance(predob, "tpr", "fpr")
 plot(perf, ...)}
 rocplot(glm.prob, churn.test$Churn, main="ROC curve for reduced logistic regression model")
+
+#Calculate AUC
+performance(prediction(glm.prob, churn.test$Churn), "auc")@y.values[[1]]
