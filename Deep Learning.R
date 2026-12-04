@@ -93,5 +93,6 @@ mean(dnn.pred == y_test)
 # Plot ROC curve
 rocplot(as.numeric(dnn.prob), y_test,main="ROC curve for Deep Learning")
 
+
 # Calculate AUC
-performance(prediction(rf.prob, churn.test$Churn), "auc")@y.values[[1]]
+performance(prediction(as.numeric(dnn.prob), y_test), "auc")@y.values[[1]]
