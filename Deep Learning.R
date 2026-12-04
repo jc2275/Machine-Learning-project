@@ -44,13 +44,18 @@ sum(is.na(x_test))
 
 
 # construct the neural network - had to install keras3 package instead for it to work
-install.packages("keras3")
-#This is to get the package to work
-reticulate::py_require(python_version="3.11")
 
 ################
+# Configure compatible Python dependencies
+Sys.setenv(RETICULATE_PYTHON="managed")
 library(keras3)
 
+reticulate::py_require(
+  c("tensorflow==2.18.0", "numpy==1.26.4"),
+  python_version="3.11"
+)
+
+set_random_seed(3)
 model.dnn <- keras_model_sequential() %>%
   layer_dense(units=16, activation="relu",
               input_shape=c(25)) %>%
@@ -82,17 +87,17 @@ table(dnn.pred, y_test)
 mean(dnn.pred == y_test)
 
 
-# Accuracy = 90.63%
-# Sensitivity = 43/(43+54) = 44.33%
-# Specificity = 528/(528+5) = 99.06%
+# Accuracy = 91.59%
+# Sensitivity = 57/(57+40) = 58.76%
+# Specificity = 520/(520+13) = 97.56%
 
-# DNN performs better than GLM across all three metrics.
-# RF achieves higher accuracy and sensitivity,
-# whilst DNN achieves the highest specificity.
+# DNN achieves higher accuracy and sensitivity than GLM,
+# but lower specificity.
+# RF performs best across all four performance measures.
 
 # Plot ROC curve
 rocplot(as.numeric(dnn.prob), y_test,main="ROC curve for Deep Learning")
 
-
 # Calculate AUC
+
 performance(prediction(as.numeric(dnn.prob), y_test), "auc")@y.values[[1]]
