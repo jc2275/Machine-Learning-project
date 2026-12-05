@@ -3,3 +3,4 @@ Run the files sequentially in this order:
 - GLM
 - Random Forest
 - Deep Learning - see file for package version details
+- Model Comparison
